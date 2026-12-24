@@ -1,26 +1,37 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.urls import reverse
 from . import util
 from django import forms
 from django.http import HttpResponseRedirect
-
-class NewSearchForm(forms.Form):
-    query = forms.CharField(label='New Query')
-
 
 def index(request):
     return render(request, "encyclopedia/index.html", {
         "entries": util.list_entries()
     })
 
+def entry(request, title):
+    entry_content = util.get_entry(title)
+    if entry_content:
+        return render(request, "encyclopedia/entry.html", {
+            "entry_title": title,
+            "entry_content": entry_content
+        })
+    else:
+        return render(request, "encyclopedia/entry.html", {
+            "entry_title": "",
+            "entry_content": "We do not have such an entry yet."
+        })
+
 def search(request):
-    if request.method == "GET":
-        form = NewSearchForm(request.GET) #create a form instance
-        if form.is_valid():
-            query = form.cleaned_data["q"]
-            get_entry = util.get_entry(query)
-            return HttpResponseRedirect(reverse("entries:" + get_entry))
-        else:
-            return render(request, "encyclopedia/index.html",{
-                "form": NewSearchForm()
-            })
+    query = request.GET.get("q", "")
+    """
+    request: the object Django passes to your view, describing what the browser asked for.
+    .GET: a dictionary-like object holding the URL's query parameters, the part after ?.
+    .get(...): the ordinary Python dictionary method for looking up a key.
+    "q": the key, which matches name="q" on your input.
+    "": the default returned if q is missing.
+    You could also write request.GET["q"], but that raises an error when q is missing.
+    """
+    if query:
+        return redirect("entry", title=query)
+    return redirect("index")
