@@ -3,6 +3,7 @@ from django.urls import reverse
 from . import util
 from django import forms
 from django.http import HttpResponseRedirect
+import markdown2
 
 def index(request):
     return render(request, "encyclopedia/index.html", {
@@ -14,7 +15,7 @@ def entry(request, title):
     if entry_content:
         return render(request, "encyclopedia/entry.html", {
             "entry_title": title,
-            "entry_content": entry_content
+            "entry_content": markdown2.markdown(entry_content, safe_mode="escape")
         })
     else:
         return render(request, "encyclopedia/entry.html", {
