@@ -43,3 +43,12 @@ def search(request):
             "search_results": search_results
         })
     return redirect("index")
+
+def new_entry(request):
+    if request.method == 'POST':
+        entry_title = request.POST.get("entry-title")
+        entry_content = '# ' + entry_title + '\n' + request.POST.get("entry-content")
+        if entry_title and entry_content:
+            util.save_entry(entry_title, entry_content)
+            return HttpResponseRedirect(reverse("encyclopedia:index"))
+    return render(request, "encyclopedia/new-entry.html")
