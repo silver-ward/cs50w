@@ -34,5 +34,12 @@ def search(request):
     You could also write request.GET["q"], but that raises an error when q is missing.
     """
     if query:
-        return redirect("entry", title=query)
+        if query in util.list_entries():
+            return redirect("entry", title=query)
+
+        search_results = util.search_entry(query)
+        return render(request, "encyclopedia/search.html", {
+            "search_query": query,
+            "search_results": search_results
+        })
     return redirect("index")

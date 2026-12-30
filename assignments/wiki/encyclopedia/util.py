@@ -40,14 +40,11 @@ def search_entry(title):
     """
     Searches for an entry by title.
     """
-    entries = list_entries()
-    for entry in entries:
-        if re.search(title, entry, re.IGNORECASE):
-            return get_entry(entry)
-    
-    loose_pattern = f'%{title}%'
     search_results = []
+    entries = list_entries()
+    loose_pattern = f'.*{title}.*'
+
     for entry in entries:
         if re.search(loose_pattern, entry, re.IGNORECASE):
             search_results.append(entry)
-        return search_results
+    return search_results
