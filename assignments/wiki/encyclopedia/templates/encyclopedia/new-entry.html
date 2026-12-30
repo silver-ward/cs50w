@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia - search "{{ search_query }}"
+{% endblock %}
+
+{% block body %}
+<h1>New Page</h1>
+<form action="{% url 'encyclopedia:new-entry' %}" method="post">
+    {% csrf_token %}
+    <br />
+    Title:
+    <br />
+    <input type="text" id="entry-title" name="entry-title" placeholder="Name the subject." required>
+    <br />
+    Content: 
+    <br />
+    <textarea id="entry-content" name="entry-content" rows="4" cols="50" placeholder="Explain the subject." required></textarea>
+    <br />
+    <input type="submit">
+</form>
+{% endblock %}
