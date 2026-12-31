@@ -9,6 +9,7 @@
 <form action="{% url 'encyclopedia:new-entry' %}" method="post">
     {% csrf_token %}
     <br />
+    <p style="color: red;">{{ error_message}}</p>
     Title:
     <br />
     <input type="text" id="entry-title" name="entry-title" placeholder="Name the subject." required>

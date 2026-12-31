@@ -49,6 +49,10 @@ def new_entry(request):
         entry_title = request.POST.get("entry-title")
         entry_content = '# ' + entry_title + '\n' + request.POST.get("entry-content")
         if entry_title and entry_content:
+            if util.get_entry(entry_title):
+                return render(request, "encyclopedia/new-entry.html", {
+                    "error_message": f"An entry with the title '{entry_title}' already exists."
+                })
             util.save_entry(entry_title, entry_content)
             return HttpResponseRedirect(reverse("encyclopedia:index"))
     return render(request, "encyclopedia/new-entry.html")
