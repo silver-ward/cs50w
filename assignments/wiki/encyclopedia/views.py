@@ -47,7 +47,7 @@ def search(request):
 def new_entry(request):
     if request.method == 'POST':
         entry_title = request.POST.get("entry-title")
-        entry_content = '# ' + entry_title + '\n' + request.POST.get("entry-content")
+        entry_content = '# ' + entry_title + '\n\n' + request.POST.get("entry-content")
         if entry_title and entry_content:
             if util.get_entry(entry_title):
                 return render(request, "encyclopedia/new-entry.html", {
