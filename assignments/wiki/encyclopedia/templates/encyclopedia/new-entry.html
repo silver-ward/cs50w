@@ -10,11 +10,11 @@
     {% csrf_token %}
     <br />
     <p style="color: red;">{{ error_message}}</p>
-    Title:
+    <b>Title:</b>
     <br />
     <input type="text" id="entry-title" name="entry-title" placeholder="Name the subject." required>
     <br />
-    Content: 
+    <b>Content:</b>
     <br />
     <textarea id="entry-content" name="entry-content" rows="4" cols="50" placeholder="Explain the subject." required></textarea>
     <br />
