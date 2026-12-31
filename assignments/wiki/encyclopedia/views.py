@@ -35,14 +35,14 @@ def search(request):
     """
     if query:
         if query in util.list_entries():
-            return redirect("entry", title=query)
+            return redirect("encyclopedia:entry", title=query)
 
         search_results = util.search_entry(query)
         return render(request, "encyclopedia/search.html", {
             "search_query": query,
             "search_results": search_results
         })
-    return redirect("index")
+    return redirect("encyclopedia:index")
 
 def new_entry(request):
     if request.method == 'POST':
