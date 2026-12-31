@@ -56,3 +56,19 @@ def new_entry(request):
             util.save_entry(entry_title, entry_content)
             return HttpResponseRedirect(reverse("encyclopedia:index"))
     return render(request, "encyclopedia/new-entry.html")
+
+def edit_entry(request, title):
+    if util.get_entry(title):
+        if request.method == 'POST':
+            entry_content = '# ' + title + '\n\n' + request.POST.get("entry-content")
+            util.save_entry(title, entry_content)
+            return redirect("encyclopedia:entry", title=title)
+            
+        entry_content = util.get_entry(title)
+        if title and entry_content:
+            entry_content = "".join(entry_content.splitlines(keepends=True)[2:])
+            return render(request, "encyclopedia/edit-entry.html", {
+                "entry_title": title,
+                "entry_content": entry_content
+            })
+    return render(request, "encyclopedia/index.html")

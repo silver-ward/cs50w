@@ -1,5 +1,11 @@
 {% extends "encyclopedia/layout.html" %}
 
+{% block nav %}
+<div>
+    <a href="{% url 'encyclopedia:edit-entry' title=entry_title %}">Edit this page</a>
+</div>
+{% endblock %}
+
 {% block title %}
     Encyclopedia - {{ entry_title }}
 {% endblock %}
